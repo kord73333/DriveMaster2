@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-drivemaster}
+      POSTGRES_USER: ${POSTGRES_USER:-drivemaster}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-drivemaster_pass}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:   # web стартует только когда БД готова принимать подключения
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-production}
+      DEBUG: ${DEBUG:-0}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
+      POSTGRES_HOST: db
+      POSTGRES_DB: ${POSTGRES_DB:-drivemaster}
+      POSTGRES_USER: ${POSTGRES_USER:-drivemaster}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-drivemaster_pass}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Admin12345!}
+    ports:
+      - "8000:8000"
+    volumes:
+      - media:/app/media   # загруженные картинки переживают пересоздание контейнера
+
+volumes:
+  pgdata:
+  media:

@@ -1,0 +1,10 @@
+<article class="dm-card">
+  {% if car.image %}<img src="{{ car.image.url }}" alt="{{ car.brand }} {{ car.name }}" loading="lazy">{% endif %}
+  <div class="dm-card-body">
+    <h3>{{ car.category.name }}</h3>
+    <p><strong>{{ car.brand }} {{ car.name }}</strong> · {{ car.year }}</p>
+    <p>{{ car.description|truncatechars:90 }}</p>
+    <p class="dm-price">{{ car.price|floatformat:0 }} ₽</p>
+    <a class="dm-btn" href="{% url 'car_detail' car.pk %}">Подробнее</a>
+  </div>
+</article>

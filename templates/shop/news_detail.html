@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }} — DriveMaster{% endblock %}
+{% block subtitle %}Новости и акции{% endblock %}
+{% block content %}
+<article class="card">
+    <span class="news-date">{{ item.created_at|date:"d.m.Y" }}</span>
+    <h3>{{ item.title }}</h3>
+    {% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.title }}" class="news-img">{% endif %}
+    <p>{{ item.text|linebreaksbr }}</p>
+    <p class="dm-muted">Обновлено: {{ item.updated_at|date:"d.m.Y H:i" }}{% if item.author %} · автор: {{ item.author.username }}{% endif %}</p>
+    <a href="{% url 'news_list' %}">← Все новости</a>
+</article>
+{% endblock %}

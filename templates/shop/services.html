@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}DriveMaster — Сервис{% endblock %}
+{% block meta_keywords %}ремонт авто, сервис, то, диагностика{% endblock %}
+{% block meta_description %}Услуги по ремонту и обслуживанию в DriveMaster.{% endblock %}
+{% block subtitle %}Сервисное обслуживание{% endblock %}
+{% block content %}
+<div class="glass-box" style="margin-bottom: 20px;">
+    <h3>Наши услуги</h3>
+    {# Список услуг берётся из БД (редактируется в админке) #}
+    <ul style="padding-left: 20px; margin-top: 10px;">
+        {% for s in services %}
+        <li>
+            {{ s.name }} <small>— от {{ s.price|floatformat:0 }} ₽</small>
+            {# Запись на услугу доступна только зарегистрированным; гостя отправляем на вход #}
+            {% if user.is_authenticated %}
+                · <a href="{% url 'request_new' %}?service={{ s.pk }}">записаться</a>
+            {% else %}
+                · <a href="{% url 'login' %}?next={% url 'request_new' %}%3Fservice%3D{{ s.pk }}">войти для записи</a>
+            {% endif %}
+        </li>
+        {% empty %}<li>Услуги пока не добавлены.</li>{% endfor %}
+    </ul>
+</div>
+
+<div class="glass-box">
+    <h3>Сотни довольных клиентов</h3>
+    <p>Нас ценят за:</p>
+    <ul style="padding-left: 20px; margin-top: 10px;">
+        <li>Быструю обработку заявок</li>
+        <li>Качественное предоставление услуг</li>
+        <li>Программу скидок</li>
+        <li>Отзывчивый персонал</li>
+    </ul>
+</div>
+{% endblock %}

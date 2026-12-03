@@ -1,0 +1,58 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="{% block meta_keywords %}автоцентр, продажа авто, ремонт машин, сервис{% endblock %}">
+    <meta name="description" content="{% block meta_description %}Лучший автоцентр в городе: продажа и качественный ремонт.{% endblock %}">
+    <link rel="icon" href="{% static 'img/3202926.png' %}" type="image/png">
+    <title>{% block title %}DriveMaster{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+    <header>
+        <h1>DriveMaster</h1>
+        <p>{% block subtitle %}Ваш путь начинается здесь{% endblock %}</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="{% url 'home' %}">Главная</a></li>
+            <li><a href="{% url 'catalog' %}">Каталог</a></li>
+            <li><a href="{% url 'services' %}">Сервис</a></li>
+            <li><a href="{% url 'news_list' %}">Новости</a></li>
+            <li><a href="{% url 'contacts' %}">Контакты</a></li>
+            {% if user.is_authenticated %}
+                <li><a href="{% url 'my_requests' %}">Мои заявки</a></li>
+                {% if user.is_staff %}<li><a href="{% url 'admin:index' %}">Админ-панель</a></li>{% endif %}
+                <li>
+                    {# Выход только POST-запросом (защита от CSRF) #}
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="nav-btn">Выйти ({{ user.username }})</button>
+                    </form>
+                </li>
+            {% else %}
+                <li><a href="{% url 'login' %}">Войти</a></li>
+                <li><a href="{% url 'register' %}">Регистрация</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <main class="main-wrapper animate-content">
+        {% for m in messages %}<div class="dm-alert dm-alert-{{ m.tags }}">{{ m }}</div>{% endfor %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2026 DriveMaster Auto Center. Все права защищены.</p>
+        {# Дата и время последнего обновления контента (контекст-процессор core.context_processors) #}
+        {% if content_updated %}<p>Контент обновлён: {{ content_updated|date:"d.m.Y H:i" }}</p>{% endif %}
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}DriveMaster — Каталог{% endblock %}
+{% block meta_keywords %}каталог авто, купить машину, новые авто{% endblock %}
+{% block meta_description %}Каталог доступных автомобилей в DriveMaster.{% endblock %}
+{% block subtitle %}Каталог автомобилей{% endblock %}
+{% block content %}
+{# Поиск и фильтр по категории (категории: «Спортивные модели», «Семейные внедорожники» и т.д.) #}
+<form method="get" class="dm-filter">
+  <input type="search" name="q" value="{{ q }}" placeholder="Марка или модель" maxlength="100">
+  <select name="category">
+    <option value="">Все категории</option>
+    {% for c in categories %}<option value="{{ c.pk }}" {% if current_category == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+  </select>
+  <button class="dm-btn" type="submit">Найти</button>
+</form>
+<div class="dm-grid">{% for car in cars %}{% include "partials/car_card.html" %}{% empty %}<p>Ничего не найдено.</p>{% endfor %}</div>
+{% include "partials/pagination.html" %}
+{% endblock %}

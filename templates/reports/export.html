@@ -1,0 +1,22 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% block extrahead %}{{ block.super }}<script src="{% static 'js/report.js' %}" defer></script>{% endblock %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Главная</a> › Выгрузка отчёта</div>{% endblock %}
+{% block content %}
+<p>Отметьте таблицы, затем выберите нужные поля (столбцы). Каждая таблица попадёт на отдельный лист файла .xlsx.</p>
+<form method="post">
+  {% csrf_token %}
+  {% for t in tables %}
+  <fieldset class="module aligned rep-table">
+    <h2><label><input type="checkbox" name="tables" value="{{ t.key }}" class="rep-table-toggle"> {{ t.label }} <small>({{ t.table }})</small></label></h2>
+    <div class="rep-fields" style="padding:8px 12px">
+      <p><a href="#" class="rep-all">Выбрать все</a> · <a href="#" class="rep-none">Снять все</a></p>
+      {% for f in t.fields %}
+        <label style="display:inline-block;margin:0 16px 6px 0"><input type="checkbox" name="fields__{{ t.key }}" value="{{ f.name }}" checked> {{ f.label }}</label>
+      {% endfor %}
+    </div>
+  </fieldset>
+  {% endfor %}
+  <div class="submit-row"><input type="submit" class="default" value="Скачать .xlsx"></div>
+</form>
+{% endblock %}

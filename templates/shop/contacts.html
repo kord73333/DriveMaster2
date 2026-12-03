@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}DriveMaster — Контакты{% endblock %}
+{% block meta_keywords %}адрес, телефон, контакты, обратная связь{% endblock %}
+{% block meta_description %}Как нас найти: адрес и телефон автоцентра DriveMaster.{% endblock %}
+{% block subtitle %}Контактная информация{% endblock %}
+{% block content %}
+<div class="card">
+    <h3>Мы на связи</h3>
+    <p><strong>Адрес:</strong> г. Москва, ул. Проектируемая, 42</p>
+    <p><strong>Телефон:</strong> +7 (495) 123-45-67</p>
+    <p><strong>Режим работы:</strong> Пн-Вс с 9:00 до 21:00</p>
+    <p><strong>Почта:</strong> soroka.andryukha@bk.ru</p>
+</div>
+<div class="card" style="text-align: center;">
+    <p><img src="{% static 'img/contact-icons.jpg' %}" alt="контакты" style="width: 100%; max-width: 600px; border-radius: 15px;"></p>
+</div>
+{% endblock %}

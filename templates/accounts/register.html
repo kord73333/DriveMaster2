@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Регистрация — DriveMaster{% endblock %}
+{% block content %}
+<h1>Регистрация</h1>
+<form method="post" class="dm-form">
+  {% include "partials/form.html" %}
+  <button class="dm-btn" type="submit">Создать аккаунт</button>
+  <p>Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a></p>
+</form>
+{% endblock %}

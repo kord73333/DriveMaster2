@@ -1,0 +1,11 @@
+{# Универсальный вывод формы. {{ field }} экранируется автоматически (защита от XSS) #}
+{% csrf_token %}
+{% if form.non_field_errors %}<div class="dm-alert dm-alert-error">{{ form.non_field_errors }}</div>{% endif %}
+{% for field in form %}
+  <div class="dm-field">
+    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+    {{ field }}
+    {% if field.help_text %}<small class="dm-muted">{{ field.help_text|safe }}</small>{% endif %}
+    {% for e in field.errors %}<div class="dm-error">{{ e }}</div>{% endfor %}
+  </div>
+{% endfor %}

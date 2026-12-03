@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}DriveMaster — Новости{% endblock %}
+{% block meta_keywords %}новости, автомир, акции, скидки{% endblock %}
+{% block meta_description %}Последние новости и акции нашего автоцентра.{% endblock %}
+{% block subtitle %}Новости и акции{% endblock %}
+{% block content %}
+{% for item in news %}{% include "partials/news_card.html" %}{% empty %}<p>Новостей пока нет.</p>{% endfor %}
+{% include "partials/pagination.html" %}
+{% endblock %}

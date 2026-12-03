@@ -1,0 +1,56 @@
+/* Дополнительные компоненты (карточки, формы, таблицы). Шапка, меню, футер — в style.css.
+   Адаптивность: планшеты <=1024px, мобильные <=600px (+ правила style.css для 768/1366/1600). */
+.dm-section-title { margin: 30px 0 15px; }
+h1 { margin-bottom: 15px; }
+.dm-muted { color: #6b7280; font-size: .9rem; }
+.dm-price { font-size: 1.25rem; font-weight: 700; color: var(--main-color); }
+img { max-width: 100%; height: auto; }
+
+.dm-btn { display: inline-block; background: var(--main-color); color: #fff !important; border: 0; border-radius: 5px;
+          padding: 10px 25px; cursor: pointer; text-decoration: none; font: inherit; transition: .3s; }
+.dm-btn:hover { background: #c0392b; }
+
+.dm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px; }
+.dm-card { background: #fff; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,.2);
+           display: flex; flex-direction: column; transition: transform .5s cubic-bezier(.175,.885,.32,1.275); }
+.dm-card:hover { transform: rotate(1deg); }
+.dm-card > img { width: 100%; height: 200px; object-fit: cover; display: block; }
+.dm-card-body { padding: 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.dm-card-body .dm-btn { margin-top: auto; align-self: flex-start; }
+
+.dm-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; background: #fff; padding: 20px;
+             border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,.2); }
+.dm-detail img { border-radius: 15px; width: 100%; }
+
+.dm-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.dm-filter input, .dm-filter select, .dm-form input, .dm-form textarea { padding: 10px; border: 1px solid #cbd0d8;
+        border-radius: 5px; font: inherit; width: 100%; max-width: 480px; }
+.dm-filter input { width: auto; flex: 1; min-width: 160px; }
+.dm-filter select { width: auto; }
+.dm-form { background: #fff; padding: 24px; border-radius: 15px; max-width: 560px; box-shadow: 0 10px 20px rgba(0,0,0,.2); }
+.dm-field { margin-bottom: 14px; }
+.dm-field label { display: block; font-weight: 700; margin-bottom: 4px; }
+.dm-error, .errorlist { color: #b91c1c; font-size: .9rem; }
+.errorlist { padding-left: 18px; margin: 4px 0; }
+
+.dm-alert { padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; background: #e0f2fe; }
+.dm-alert-success { background: #dcfce7; } .dm-alert-error { background: #fee2e2; }
+.dm-pages { display: flex; gap: 16px; justify-content: center; align-items: center; margin: 16px 0; }
+.dm-contacts { list-style: none; background: #fff; padding: 20px; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,.2); }
+.dm-contacts li { padding: 6px 0; }
+
+.dm-table-wrap { overflow-x: auto; }
+.dm-table { width: 100%; border-collapse: collapse; background: #fff; }
+.dm-table th, .dm-table td { padding: 10px 12px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+.dm-table th { background: #2c3e50; color: #fff; }
+
+@media (max-width: 1024px) { .dm-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px)  { .dm-grid, .dm-detail { grid-template-columns: 1fr; } .dm-detail { padding: 14px; }
+                             .hero-banner { height: 260px !important; } }
+
+/* Красная дата в карточке новости (как в исходном news.html) */
+.news-date { color: #e74c3c; font-weight: bold; }
+.news-img { max-width: 300px; border-radius: 10px; margin: 10px 0; }
+.card h3 { margin: 4px 0 8px; }
+.card p { margin-bottom: 6px; }
+.glass-box a { color: #fff; text-decoration: underline; }

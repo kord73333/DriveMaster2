@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Мои заявки — DriveMaster{% endblock %}
+{% block content %}
+<h1>Мои заявки</h1>
+<div class="dm-table-wrap">
+<table class="dm-table">
+  <tr><th>№</th><th>Объект</th><th>Комментарий</th><th>Статус</th><th>Создана</th><th>Изменена</th></tr>
+  {% for r in items %}
+  <tr><td>{{ r.pk }}</td><td>{{ r.car|default_if_none:"" }}{{ r.service|default_if_none:"" }}</td><td>{{ r.message }}</td>
+      <td>{{ r.get_status_display }}</td><td>{{ r.created_at|date:"d.m.Y H:i" }}</td><td>{{ r.updated_at|date:"d.m.Y H:i" }}</td></tr>
+  {% empty %}<tr><td colspan="6">Заявок пока нет.</td></tr>{% endfor %}
+</table>
+</div>
+{% endblock %}

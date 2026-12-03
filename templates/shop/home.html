@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}DriveMaster - Главная{% endblock %}
+{% block extra_head %}
+<style>
+    .hero-banner {
+        height: 400px;
+        background: url('{% static "img/avto-pog3.jpg" %}') center/cover;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 20px;
+        margin-bottom: 30px;
+    }
+</style>
+{% endblock %}
+{% block content %}
+<div class="hero-banner">
+    <div class="glass-box">
+        <h2>Добро пожаловать в DriveMaster</h2>
+        <p>Мы предлагаем лучшие автомобили и безупречный сервис.</p>
+    </div>
+</div>
+
+<section class="card">
+    <h3>О компании</h3>
+    <p>Более 10 лет на рынке. Официальный дилер ведущих марок.</p>
+    <div style="text-align: center; margin-top: 20px;">
+        <img src="{% static 'img/avto1.jpg' %}" alt="Машина" style="width: 100%; max-width: 600px; border-radius: 15px;">
+    </div>
+</section>
+
+<h2 class="dm-section-title">Новые автомобили</h2>
+<div class="dm-grid">{% for car in cars %}{% include "partials/car_card.html" %}{% empty %}<p>Пока нет автомобилей.</p>{% endfor %}</div>
+
+<h2 class="dm-section-title">Новости</h2>
+<div class="dm-grid">{% for item in news %}{% include "partials/news_card.html" %}{% empty %}<p>Новостей пока нет.</p>{% endfor %}</div>
+{% endblock %}

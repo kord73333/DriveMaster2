@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ car.brand }} {{ car.name }} — DriveMaster{% endblock %}
+{% block subtitle %}Каталог автомобилей{% endblock %}
+{% block content %}
+<article class="dm-detail">
+  {% if car.image %}<img src="{{ car.image.url }}" alt="{{ car.brand }} {{ car.name }}">{% endif %}
+  <div>
+    <h1>{{ car.brand }} {{ car.name }}</h1>
+    <p class="dm-muted">{{ car.category.name }} · {{ car.year }} г.</p>
+    <p class="dm-price">{{ car.price|floatformat:0 }} ₽</p>
+    <p>{{ car.description|linebreaksbr }}</p>
+    <p class="dm-muted">Обновлено: {{ car.updated_at|date:"d.m.Y H:i" }}</p>
+    {# Функция только для зарегистрированных: гостю предлагаем войти #}
+    {% if user.is_authenticated %}
+      <a class="dm-btn" href="{% url 'request_new' %}?car={{ car.pk }}">Записаться на тест-драйв</a>
+    {% else %}
+      <p><a class="dm-btn" href="{% url 'login' %}?next={% url 'request_new' %}%3Fcar%3D{{ car.pk }}">Войдите, чтобы оставить заявку</a></p>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

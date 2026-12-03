@@ -1,0 +1,7 @@
+{% extends "admin/index.html" %}
+{% block content %}
+<div class="module"><h2>Отчёты</h2>
+  <p style="padding:8px 12px"><a class="button" href="{% url 'report_export' %}">📊 Выгрузить данные в Excel (.xlsx)</a></p>
+</div>
+{{ block.super }}
+{% endblock %}
